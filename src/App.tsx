@@ -6,6 +6,8 @@ import { useTranslation } from 'react-i18next';
 import InvitationCard from './components/InvitationCard';
 import LanguageSwitcher from './components/LanguageSwitcher';
 import OurStory from './components/OurStory';
+import GardenSaveTheDate from './components/GardenSaveTheDate';
+import SaveTheDate from './components/SaveTheDate';
 import TravelTabs from './components/TravelTabs';
 
 interface GuideContent {
@@ -80,9 +82,13 @@ export default function App() {
   const headerRef = useRef<HTMLElement>(null);
   const reduceMotion = useReducedMotion();
   const currentPage = pages.find(({ path }) => path === currentPath) ?? { key: 'missingPage' };
+  const isGarden = currentPath === '/save-the-date-garden';
+  const reverseLetter = currentPath === '/save-the-date-letter-reverse';
+  const isLetter = currentPath === '/save-the-date-letter' || reverseLetter;
+  const isSaveTheDate = currentPath === '/save-the-date' || isLetter || isGarden;
   const isHome = currentPath === '/';
   const siteTitle = t('title');
-  const pageTitle = t(`${currentPage.key}.title`);
+  const pageTitle = t(isSaveTheDate ? 'saveTheDate.title' : `${currentPage.key}.title`);
 
   useEffect(() => {
     document.title = isHome ? siteTitle : `${pageTitle} · ${siteTitle}`;
@@ -122,6 +128,9 @@ export default function App() {
 
   const redirect = pageRedirects.get(currentPath);
   if (redirect) return <Navigate to={redirect} replace />;
+
+  if (isGarden) return <GardenSaveTheDate />;
+  if (isSaveTheDate) return <SaveTheDate key={currentPath} letter={isLetter} reverseClose={reverseLetter} />;
 
   return (
     <>

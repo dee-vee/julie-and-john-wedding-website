@@ -1,4 +1,5 @@
 {
+  "saveTheDate": { "gardenDownloads": "Download options", "gardenAppleCalendar": "Save to Apple Calendar", "gardenGoogleCalendar": "Save to Google Calendar", "gardenEnter": "Enter the garden", "gardenBack": "Exit the garden", "savePhotos": "Save to photos", "formalInvitation": "Formal invitation to follow", "title": "Save the Date", "mail": "You have mail from", "open": "Click envelope to open", "close": "Close envelope", "calendarTitle": "Save to calendar", "appleCalendar": "Apple Calendar", "googleCalendar": "Google Calendar", "wechatCalendarHelp": "If the download doesn’t open in WeChat, tap ⋯ and open this page in Safari or your browser.", "saveImage": "Save invitation image", "imageError": "Could not save the image. Please try again." },
   "title": "Julie & John",
   "coverAlt": "Julie and John embracing outdoors",
   "scrollToStory": "Scroll to Our Story",

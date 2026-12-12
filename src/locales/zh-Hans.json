@@ -1,4 +1,5 @@
 {
+  "saveTheDate": { "gardenDownloads": "下载选项", "gardenAppleCalendar": "保存到 Apple 日历", "gardenGoogleCalendar": "保存到 Google 日历", "gardenEnter": "走进花园", "gardenBack": "离开花园", "savePhotos": "保存到相册", "formalInvitation": "正式请柬随后奉上", "title": "请预留婚礼日期", "mail": "你收到了一封来自以下两位的信", "open": "点击打开信封", "close": "关闭信封", "calendarTitle": "保存到日历", "appleCalendar": "Apple 日历", "googleCalendar": "Google 日历", "wechatCalendarHelp": "如果微信内无法下载，请点右上角的 ⋯，选择在浏览器中打开。", "saveImage": "保存邀请函图片", "imageError": "无法保存图片，请重试。" },
   "title": "Julie 与 John",
   "coverAlt": "Julie 和 John 在户外相拥",
   "scrollToStory": "向下浏览我们的故事",

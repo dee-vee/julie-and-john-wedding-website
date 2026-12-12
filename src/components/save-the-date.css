@@ -1,0 +1,559 @@
+main.save-date {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  width: 100%;
+  max-width: none;
+  min-height: 100svh;
+  margin: 0;
+  padding: .25rem 1.25rem .65rem;
+  background: #fdfcf9;
+  color: #29241e;
+  font-family: var(--serif);
+}
+
+.save-date-stage {
+  width: min(100%, 39rem, max(17rem, calc((100svh - 6rem) / 1.04)));
+  text-align: center;
+}
+
+.save-date-art {
+  position: relative;
+  aspect-ratio: 1 / 1.04;
+}
+
+.save-date-pocket-stack {
+  position: absolute;
+  inset: auto 8% 1%;
+  aspect-ratio: 807 / 491;
+  isolation: isolate;
+  perspective: 70rem;
+}
+
+.save-date-art img {
+  display: block;
+  width: 100%;
+}
+
+.save-date-lining,
+.save-date-lid,
+.save-date-pocket,
+.save-date-flap,
+.save-date-open {
+  position: absolute;
+  left: 0;
+  width: 100%;
+}
+
+.save-date-lining,
+.save-date-lid {
+  bottom: 0;
+}
+
+.save-date-lining,
+.save-date-lid,
+.save-date-pocket {
+  visibility: hidden;
+  transition: visibility 0s 1.36s;
+}
+
+.save-date-lining { clip-path: inset(43% 0 0); }
+
+.save-date-lid {
+  clip-path: inset(0 0 56.9%);
+  transform-origin: center 43%;
+  transform: scaleY(0);
+  transition: transform .34s .67s ease-in, visibility 0s 1.36s;
+}
+
+.save-date-pocket { bottom: 0; z-index: 3; }
+
+.save-date-flap,
+.save-date-open {
+  inset: 0;
+}
+
+.save-date-flap {
+  z-index: 5;
+  height: 100%;
+  clip-path: polygon(0 0, 100% 0, 97% 10%, 94% 17%, 53% 78%, 47% 78%, 6% 17%, 3% 10%);
+  transform-origin: center top;
+  backface-visibility: hidden;
+  transition: transform .36s 1s ease-out, visibility 0s 1s;
+}
+
+.save-date-open {
+  z-index: 6;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  transition: visibility 0s 1.36s;
+}
+
+.save-date-open img { height: 100%; }
+
+.save-date-inserts {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  clip-path: inset(-130% -25% 0);
+  pointer-events: none;
+}
+
+.save-date-strip,
+.save-date-card {
+  position: absolute;
+  margin: 0;
+  transition: transform .78s cubic-bezier(.2, .78, .24, 1);
+}
+
+.save-date-strip {
+  top: -61%;
+  left: 3%;
+  width: 32%;
+  padding: 2%;
+  display: grid;
+  gap: .35rem;
+  background: #f4efe4;
+  box-shadow: 0 .2rem .45rem #28241645;
+  transform: translate(62%, 125%) rotate(0);
+}
+
+.save-date-strip img {
+  aspect-ratio: 1 / 1.06;
+  object-fit: cover;
+  filter: grayscale(1);
+}
+
+.save-date-card:focus { outline: none; }
+
+.save-date-card {
+  top: -68%;
+  right: 10%;
+  width: 61%;
+  transform: translate(-13%, 102%) rotate(0);
+  filter: drop-shadow(0 .2rem .3rem #28241635);
+}
+
+.save-date-art .save-date-greenery,
+.save-date-art .save-date-flowers {
+  position: absolute;
+  opacity: 0;
+  transform: translateY(15%);
+  transition: opacity .25s ease, transform .5s ease;
+}
+
+.save-date-art .save-date-greenery {
+  z-index: 4;
+  right: -9%;
+  top: -15%;
+  width: 20%;
+}
+
+.save-date-art .save-date-flowers {
+  z-index: 5;
+  left: 25%;
+  top: 22%;
+  width: 34%;
+}
+
+.save-date-stage[data-open='true'] .save-date-open {
+  visibility: hidden;
+  transition-delay: 0s;
+}
+
+.save-date-stage[data-open='true'] .save-date-flap {
+  transform: rotateX(90deg);
+  visibility: hidden;
+  transition-delay: 0s, .33s;
+}
+
+.save-date-stage[data-open='true'] :is(.save-date-lining, .save-date-lid, .save-date-pocket) {
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.save-date-stage[data-open='true'] .save-date-lid {
+  transform: scaleY(1);
+  transition-delay: .33s, 0s;
+}
+
+.save-date-stage[data-open='true'] .save-date-strip {
+  transform: translate(0, 0) rotate(-23deg);
+  transition-delay: .57s;
+}
+
+.save-date-stage[data-open='true'] .save-date-card {
+  transform: translate(0, 0) rotate(10deg);
+  transition-delay: .68s;
+}
+
+.save-date-stage[data-open='true'] :is(.save-date-greenery, .save-date-flowers) {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: .83s;
+}
+
+.save-date-hint {
+  margin: .35rem 0 0;
+  font-size: clamp(.7rem, 2.2vw, .9rem);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .save-date-stage .save-date-pocket-stack * { transition: none !important; }
+}
+
+.save-date-calendar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .5rem;
+  margin-block: .25rem;
+}
+
+.save-date-calendar a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .4rem .8rem;
+  border: 1px solid currentColor;
+  border-radius: .25rem;
+  color: #414832;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.save-date-calendar-help {
+  max-width: 30rem;
+  margin: .5rem 0;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.save-date-toolbar {
+  text-align: center;
+  font-size: .8rem;
+}
+
+.save-date-toolbar h2 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.save-date-save-image {
+  color: #414832;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+/* Trim the empty part of the stage while keeping room for the tilted inserts. */
+.save-date-stage[data-open='true'] .save-date-art {
+  aspect-ratio: 1 / .94;
+}
+
+.save-date-toolbar {
+  margin-top: clamp(1.5rem, 4svh, 2.75rem);
+}
+
+/* The letter uses its own insert motion inside the shared envelope pocket. */
+.save-date-paper {
+  position: absolute;
+  bottom: 0;
+  left: 15%;
+  width: 70%;
+  aspect-ratio: 1 / 1.15;
+  container-type: inline-size;
+  perspective: 50rem;
+  color: #39382e;
+  transform: translateY(100%);
+  transition: transform .65s .3s cubic-bezier(.2, .78, .24, 1);
+}
+
+.save-date-letter[data-open='true'] .save-date-paper {
+  /* Center the paper over the full lining, including the open flap. */
+  transform: translateY(-16.34%);
+  transition: none;
+  animation: save-date-paper-settle .85s .57s both;
+}
+
+@keyframes save-date-paper-settle {
+  0% { transform: translateY(100%); animation-timing-function: cubic-bezier(.2, .78, .24, 1); }
+  66% { transform: translateY(-79%); animation-timing-function: ease-in-out; }
+  100% { transform: translateY(-16.34%); }
+}
+
+.save-date-paper-fold,
+.save-date-paper-lower-fold,
+.save-date-paper-middle {
+  position: absolute;
+  inset-inline: 0;
+  height: calc(100% / 3);
+}
+
+.save-date-paper-fold,
+.save-date-paper-lower-fold {
+  transform-style: preserve-3d;
+  transition: transform .46s ease-in-out;
+}
+
+.save-date-paper-fold {
+  top: 0;
+  z-index: 2;
+  transform-origin: bottom;
+  transform: rotateX(-180deg);
+}
+
+.save-date-paper-lower-fold {
+  bottom: 0;
+  z-index: 1;
+  transform-origin: top;
+  transform: rotateX(180deg);
+}
+
+.save-date-letter[data-open='true'] .save-date-paper-fold {
+  transform: rotateX(0);
+  transition-delay: 1.42s;
+}
+
+.save-date-letter[data-open='true'] .save-date-paper-lower-fold {
+  transform: rotateX(0);
+  transition-delay: 1.88s;
+}
+
+.save-date-paper-front,
+.save-date-paper-back,
+.save-date-paper-middle,
+.save-date-paper-details {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  background: #fff9ec;
+
+}
+
+.save-date-paper-front,
+.save-date-paper-back,
+.save-date-paper-details {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+}
+
+.save-date-paper-middle {
+  top: calc(100% / 3);
+  background-image: linear-gradient(to bottom, #54402713, transparent 5%, transparent 95%, #54402710);
+}
+
+.save-date-paper-back {
+  transform: rotateX(180deg);
+  font-size: 12cqi;
+  font-style: italic;
+}
+
+.save-date-paper-middle p {
+  margin: 0;
+  font-size: 4cqi;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+.save-date-paper-middle h1 {
+  margin: 0;
+  font-size: 12cqi;
+  font-weight: 400;
+  font-style: italic;
+}
+
+.save-date-paper-middle h1:focus { outline: none; }
+.save-date-paper-details {
+  font-size: 5.5cqi;
+  background-image: linear-gradient(to bottom, #fff 0, transparent 4%);
+}
+.save-date-paper-details .save-date-paper-note {
+  margin-top: .75em;
+  font-size: 3.6cqi;
+  font-style: italic;
+}
+.save-date-paper-details p { margin: .3em 0 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .save-date-letter[data-open='true'] .save-date-paper { animation: none; }
+}
+
+/* Lift the insert above the pocket only after the folded paper clears its rim. */
+.save-date-letter .save-date-inserts {
+  transition: z-index 0s .95s;
+}
+
+.save-date-letter[data-open='true'] .save-date-inserts {
+  z-index: 4;
+  transition-delay: 1.13s;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .save-date-letter .save-date-inserts { transition: none; }
+}
+
+.save-date-polaroids {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  padding-inline: 9%;
+  gap: 3%;
+  background-image: linear-gradient(to top, #ffffffb0, transparent 5%);
+}
+
+.save-date-art .save-date-polaroids img {
+  aspect-ratio: 1 / 1.08;
+  object-fit: cover;
+  border: 1.2cqi solid #fffefa;
+  border-bottom-width: 3cqi;
+  box-shadow: 0 .1rem .3rem #33271938;
+}
+
+.save-date-polaroids img:first-child { rotate: -8deg; }
+.save-date-polaroids img:last-child { rotate: 7deg; }
+
+/* Keep the pocket anchored at the same height in both letter states. */
+.save-date-stage.save-date-letter .save-date-art {
+  aspect-ratio: 1 / .94;
+}
+
+.save-date-letter[data-open='false'] .save-date-inserts {
+  opacity: 0;
+}
+
+.save-date-letter[data-letter-close='fade'] .save-date-inserts {
+  animation: save-date-letter-fade 1.2s linear forwards;
+}
+
+@keyframes save-date-letter-fade {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+/* Give the standalone invitation the full page background, including browser overscroll. */
+:root:has(.save-date),
+#root:has(> .save-date) {
+  background: #fdfcf9;
+}
+
+#root:has(> .save-date) {
+  grid-template-rows: minmax(0, 1fr);
+}
+
+main.save-date {
+  min-height: 100dvh;
+}
+
+.save-date-stage[data-open='false'] {
+  width: min(100%, 39rem, calc((100dvh - 3rem) / 1.04));
+}
+
+/* Closing layers can extend past the artwork briefly while they reset. */
+main.save-date:has(> .save-date-stage[data-open='false']) {
+  height: 100dvh;
+  overflow: clip;
+}
+
+
+.save-date-letter[data-letter-close='reverse'] .save-date-paper {
+  animation: save-date-paper-return .85s .92s both;
+}
+
+@keyframes save-date-paper-return {
+  0% { transform: translateY(-16.34%); animation-timing-function: ease-in-out; }
+  34% { transform: translateY(-79%); animation-timing-function: cubic-bezier(.76, .22, .8, 1); }
+  100% { transform: translateY(100%); }
+}
+
+.save-date-letter[data-letter-close='reverse'] .save-date-paper-lower-fold {
+  transform: rotateX(180deg);
+  transition-delay: 0s;
+}
+
+.save-date-letter[data-letter-close='reverse'] .save-date-paper-fold {
+  transform: rotateX(-180deg);
+  transition-delay: .46s;
+}
+
+.save-date-letter[data-letter-close='reverse'] .save-date-inserts {
+  z-index: 2;
+  transition-delay: 1.21s;
+}
+
+@media (max-width: 600px) and (orientation: portrait) {
+  main.save-date:has(> .save-date-letter) {
+    --letter-width: calc(100vw - 10px);
+    --letter-height: min(calc(var(--letter-width) * 1.15), calc(100dvh - 15rem));
+  }
+
+  main.save-date:has(> .save-date-letter[data-open='false']) {
+    align-content: center;
+  }
+
+  .save-date-stage.save-date-letter {
+    width: min(100%, 39rem, calc((100dvh - 6rem) / 1.04));
+  }
+
+  .save-date-stage.save-date-letter[data-open='true'] .save-date-art {
+    min-height: calc(var(--letter-height) * .85 + .5rem);
+  }
+
+  .save-date-letter + .save-date-toolbar {
+    margin-top: .75rem;
+  }
+
+  .save-date-letter .save-date-paper {
+    left: 50%;
+    translate: -50% 0;
+  }
+
+  .save-date-letter[data-open='true']:not([data-letter-close='reverse']) .save-date-paper {
+    width: var(--letter-width);
+    max-height: var(--letter-height);
+    transition: width .38s 2.34s ease-in-out;
+  }
+
+  .save-date-letter[data-letter-close='reverse'] .save-date-paper {
+    transition: width .38s ease-in-out;
+  }
+
+  .save-date-letter .save-date-inserts {
+    clip-path: inset(-160% calc((100% - var(--letter-width)) / 2) 0);
+  }
+}
+
+@media (max-width: 600px) and (orientation: portrait) and (prefers-reduced-motion: reduce) {
+  .save-date-letter[data-open='true'] .save-date-paper {
+    transition: none;
+  }
+}
+
+@media (max-width: 600px) and (orientation: portrait) {
+  .save-date-stage.save-date-letter[data-open='true'] .save-date-art {
+    height: max(calc(var(--letter-height) + .75rem), calc((100vw - 2.5rem) * .94));
+    min-height: 0;
+    aspect-ratio: auto;
+  }
+
+  .save-date-letter .save-date-inserts {
+    inset-inline: calc((100% - var(--letter-width)) / 2);
+    clip-path: inset(-160% 0 0);
+  }
+
+  .save-date-letter .save-date-paper {
+    left: 0;
+    right: 0;
+    margin-inline: auto;
+    translate: none;
+    width: calc(min(100vw - 2.5rem, (100dvh - 6rem) / 1.04) * .588);
+  }
+
+  .save-date-letter[data-open='true']:not([data-letter-close='reverse']) .save-date-paper {
+    width: 100%;
+  }
+}
